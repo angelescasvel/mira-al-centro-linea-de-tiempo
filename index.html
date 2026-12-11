@@ -1,55 +1,136 @@
 <!DOCTYPE html>
+<!--
+=====================================================================
+  MIRA AL CENTRO · LÍNEA DE TIEMPO
+  GUÍA RÁPIDA PARA EDITAR ESTE ARCHIVO
+=====================================================================
+
+  Este archivo tiene 3 partes, en este orden:
+
+  1. ESTILOS (entre <style> y </style>)
+     Colores y tamaños. Los colores principales están al inicio,
+     en el bloque "COLORES DE LA PÁGINA".
+
+  2. TEXTOS FIJOS DE LA PÁGINA (el HTML, después de <body>)
+     Menú, portada, títulos de secciones, "El proyecto" y pie de página.
+     Busca los comentarios que dicen  ===== EDITAR: ... =====
+
+  3. DATOS (dentro de <script>, al principio)
+     Aquí están los años, sedes, rutas y etapas. Cada año tiene su
+     propio bloque marcado así:   // ===== AÑO 2016 =====
+     Los nombres de cada dato son fáciles de leer:
+       año, etapa, edicion, lema, sede, datos, hito, color, afiches...
+
+  CÓMO BUSCAR RÁPIDO
+  En el editor de GitHub, pulsa Ctrl+F (o Cmd+F en Mac) y escribe:
+    "EDITAR"        para ver todos los textos fijos
+    "AÑO 2016"      para ir directo a un año
+    "RUTA FLUVIAL"  para ir a una ruta
+    "ETAPA 3"       para ir a una etapa
+
+  REGLAS PARA NO ROMPER NADA
+  - Cambia solo lo que está entre comillas '...' o entre etiquetas >...<
+  - Si un texto lleva apóstrofo ('), escríbelo con una barra antes: \'
+    Ejemplo:  '¡Listo pa\' la foto!'
+  - No borres las comas al final de cada línea de datos.
+  - El texto entre <b> y </b> se ve resaltado en rojo.
+  - La parte marcada "NO EDITAR" es el motor de la página.
+
+  IMÁGENES
+  Los afiches están en la carpeta img/ con dos versiones:
+    img/2016.webp      (grande, para verlo ampliado)
+    img/2016-t.webp    (pequeña, para las miniaturas)
+  En los datos solo se escribe el nombre sin extensión: '2016'
+=====================================================================
+-->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ===== EDITAR: TÍTULO DE LA PESTAÑA DEL NAVEGADOR ===== -->
 <title>Mira al Centro, línea de tiempo</title>
+
+<!-- ===== EDITAR: DESCRIPCIÓN PARA GOOGLE Y REDES ===== -->
 <meta name="description" content="Línea de tiempo interactiva de la Fotomaratón Mira al Centro en Barranquilla, 2006 a 2026: sedes, rutas patrimoniales y afiches de cada edición.">
-<meta name="claude:search" content="Página de una línea de tiempo interactiva de la Fotomaratón Mira al Centro, de 2006 a 2026. Una línea roja serpenteante recorre un mapa esquemático del Centro de Barranquilla y une cada edición con su sede, mientras la lista de años muestra lema, fecha, rutas y el afiche de cada edición. Estilo editorial con fondo gris, nodos rojos numerados y títulos grandes en rojo.">
+
+<!-- Tipografías (Archivo para títulos, Inter para textos) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
+/* =====================================================================
+   COLORES DE LA PÁGINA
+   Cada color tiene dos valores: light-dark(MODO CLARO, MODO OSCURO)
+   ===================================================================== */
 :root{color-scheme:light dark;
---bg:light-dark(#d6d6d4,#18191a);--ink:light-dark(#161616,#ececea);--mut:light-dark(#6a6a68,#9b9b98);
---red:light-dark(#e10a1e,#ff3a4b);--st:light-dark(#c6c6c4,#262729);--st2:light-dark(#b5b5b3,#323336);
---wat:light-dark(#bcc4c8,#202a2f);--card:light-dark(#e4e4e2,#222325)}
+  --bg:  light-dark(#d6d6d4,#18191a);  /* fondo gris */
+  --ink: light-dark(#161616,#ececea);  /* texto principal */
+  --mut: light-dark(#6a6a68,#9b9b98);  /* texto secundario (gris) */
+  --red: light-dark(#e10a1e,#ff3a4b);  /* rojo de la línea, títulos y botones */
+  --st:  light-dark(#c6c6c4,#262729);  /* líneas suaves */
+  --st2: light-dark(#b5b5b3,#323336);  /* bordes y separadores */
+  --wat: light-dark(#bcc4c8,#202a2f);
+  --card:light-dark(#e4e4e2,#222325)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--ml:none;--md:inline}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ml:none;--md:inline}}
+
+/* ===== GENERAL ===== */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.02;margin:0;color:var(--red);font-weight:700}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.top{max-width:1320px;margin:0 auto;padding:28px 20px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+
+/* ===== ENCABEZADO Y MENÚ ===== */
+.top{max-width:1400px;margin:0 auto;padding:28px 20px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 .logo{height:38px;width:auto;filter:light-dark(none,invert(1))}
-.tag{font-size:13px;color:var(--mut);text-align:right}
-.hero{max-width:1320px;margin:0 auto;padding:10px 20px 0}
-.hero h1{font-size:clamp(44px,8vw,104px);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+.nav{display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:15px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0}.nav a:hover{color:var(--red)}
+.nav .cta{border:2px solid var(--red);color:var(--red);padding:8px 16px;border-radius:24px}
+
+/* ===== PORTADA ===== */
+.hero{max-width:1400px;margin:0 auto;padding:10px 20px 0}
+.hero h1{font-size:clamp(44px,8vw,104px);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}  /* tamaño del título grande */
 .hero p{max-width:640px;margin:14px 0 0;font-size:17px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 32px;margin:18px 0 0;padding:0;list-style:none}
 .stats b{display:block;font:700 34px/1 Archivo,sans-serif;font-stretch:80%;color:var(--red)}
 .stats li{font-size:13px;color:var(--mut)}
-.wall{display:flex;gap:0;overflow-x:auto;padding:28px 20px 34px;max-width:1320px;margin:0 auto;scroll-snap-type:x mandatory}
+
+/* ===== FRANJA DE AFICHES DE LA PORTADA ===== */
+.wall{display:flex;gap:0;overflow-x:auto;padding:28px 20px 34px;max-width:1400px;margin:0 auto;scroll-snap-type:x mandatory}
 .wall button{flex:0 0 auto;width:clamp(76px,7.6vw,104px);margin-right:-14px;border:0;padding:0;background:none;scroll-snap-align:start;transform:rotate(var(--r));transition:transform .2s;position:relative}
 .wall button:hover,.wall button:focus-visible{transform:rotate(0) translateY(-8px) scale(1.08);z-index:2}
 .wall img{width:100%;height:auto;display:block;box-shadow:0 6px 14px rgb(0 0 0/.25)}
 .wall span{display:block;font:600 12px Inter;color:var(--mut);margin-top:6px}
+
+/* ===== TÍTULOS DE SECCIÓN ===== */
+.sec{max-width:1400px;margin:10px auto 0;padding:24px 20px 0;font-size:clamp(36px,4vw,56px);text-transform:uppercase;font-stretch:75%;border-top:1px solid var(--st2)}
+.sec small{display:block;font:400 15px Inter;color:var(--mut);text-transform:none;margin-top:6px}
+.sec2{font-size:clamp(36px,4vw,56px);text-transform:uppercase;font-stretch:75%}
+.lead{font-size:18px;max-width:62ch;margin:12px 0 28px}
+.band{border-top:1px solid var(--st2)}.band .in,.end .in{max-width:1400px;margin:0 auto;padding:56px 20px}
+
+/* ===== LÍNEA DE TIEMPO: MAPA (columna izquierda) ===== */
 main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}
 .mapcol{position:sticky;top:0;padding-top:16px}
 #map{width:100%;display:block;height:auto;aspect-ratio:2400/1787;max-height:calc(100vh - 170px)}
-.mlab{font:500 30px Inter;fill:light-dark(#7d7d7b,#8a8a88);paint-order:stroke;stroke:light-dark(#ebebe9,#18191a);stroke-width:6px;stroke-linejoin:round}.ml{display:var(--ml,inline)}.md{display:var(--md,none)}.lm{fill:var(--mut)}.mlab.w{fill:light-dark(#7f939d,#5f7a86);font-style:italic}
+.mlab{font:500 30px Inter;fill:light-dark(#7d7d7b,#8a8a88);paint-order:stroke;stroke:light-dark(#ebebe9,#18191a);stroke-width:6px;stroke-linejoin:round}
 .mlab.b{font-weight:600;font-size:34px;letter-spacing:.08em;fill:light-dark(#8f8f8d,#6c6c6a)}
-.sede circle{fill:var(--red);transition:r .25s}
-.sede text{font:600 34px Inter;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round}.c.q{fill:var(--bg)!important;stroke:var(--red);stroke-width:7;stroke-dasharray:10 8}
-.sede.on text{fill:var(--ink)}
+.mlab.w{fill:light-dark(#7f939d,#5f7a86);font-style:italic}
+.ml{display:var(--ml,inline)}.md{display:var(--md,none)}.lm{fill:var(--mut)}
 .sede{cursor:pointer}
+.sede circle{fill:var(--red);transition:r .25s}
+.sede text{font:600 34px Inter;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round}
+.c.q{fill:var(--bg)!important;stroke:var(--red);stroke-width:7;stroke-dasharray:10 8}
 .ring{fill:none;stroke:var(--pc,var(--red));stroke-width:12;opacity:0;transition:opacity .25s}
 .sede.on .ring{opacity:1}
 .edge text{font:600 32px Inter;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:8px}
 .edge.on text{fill:var(--red)}
 .edge path{fill:var(--mut)}.edge.on path{fill:var(--red)}
-#hop{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round}#trail{fill:none;stroke:var(--red);stroke-width:4;opacity:.55;stroke-linecap:round;transition:stroke-dashoffset .7s ease}
+#hop{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round}
+#trail{fill:none;stroke:var(--red);stroke-width:4;opacity:.55;stroke-linecap:round;transition:stroke-dashoffset .7s ease}
 #ghost{fill:none;stroke:var(--red);stroke-width:3;opacity:.14;stroke-dasharray:2 10;stroke-linecap:round}
 #side{fill:none;stroke:var(--red);stroke-width:6;stroke-dasharray:14 16}
 .rt path{fill:none;stroke:var(--ink);stroke-width:6;stroke-dasharray:3 16;stroke-linecap:round}
@@ -62,6 +143,8 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
 .years{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;scroll-snap-type:x mandatory}
 .years button{flex:none;scroll-snap-align:start;border:1px solid var(--st2);background:none;border-radius:20px;padding:0 11px;min-height:36px;font-size:13px;font-weight:600}
 .years button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ===== LÍNEA DE TIEMPO: LISTA DE AÑOS (columna derecha) ===== */
 .list{position:relative;padding:10px 0 30vh}
 #wig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #wig path{fill:none;stroke:var(--red);stroke-width:2.4}
@@ -77,10 +160,10 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
 .ed.r .dot{left:auto;right:8px}
 .ed.on .dot{transform:scale(1.35);box-shadow:0 0 0 5px var(--pc)}
 .num{font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:500}
-.ed h3{font-size:clamp(28px,3.4vw,46px);text-transform:uppercase;font-stretch:78%}
+.ed h3{font-size:clamp(28px,3.4vw,46px);text-transform:uppercase;font-stretch:78%}  /* tamaño del lema de cada año */
 .ed ul{list-style:none;padding:0;margin:12px 0 0;color:var(--red);font-size:15px;line-height:1.35}
 .ed li.k{font-weight:600}
-.ed li.k::before{content:"Hito: ";color:var(--ink)}
+.ed li.k span{color:var(--ink)}
 .flag{margin:10px 0 0;font-size:13px;color:var(--mut);border-left:3px solid var(--pc);padding-left:8px}
 .ed.r .flag{border-left:0;border-right:3px solid var(--pc);padding:0 8px 0 0}
 .pos{display:flex;flex-direction:column;gap:10px}
@@ -88,17 +171,53 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
 .pos img{width:100%;height:auto;display:block;box-shadow:0 8px 18px rgb(0 0 0/.22);transition:transform .2s}
 .pos button:hover img{transform:scale(1.04)}
 .pos span{display:block;font-size:12px;color:var(--mut);margin-top:4px}
-.fig{display:block;width:100%;aspect-ratio:2/3;border:2px dashed var(--st2);display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center;padding:8px}
+.fig{width:100%;aspect-ratio:2/3;border:2px dashed var(--st2);display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center;padding:8px}
+
+/* ===== SECCIÓN RUTAS ===== */
+.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}
+#rmap{width:100%;height:auto;display:block}
+.rbtn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.rbtn button{border:2px solid var(--red);background:none;color:var(--red);border-radius:24px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px}
+.rbtn button[aria-selected=true]{background:var(--red);color:#fff}
+.rdet h3{font-size:40px;text-transform:uppercase;font-stretch:78%}
+.rdet p{margin:8px 0 14px;color:var(--mut);font-size:15px}
+.rdet ol{margin:0;padding-left:28px;color:var(--red);font-size:16px;line-height:1.7}
+.rt.big path{stroke:var(--red);stroke-width:10;stroke-dasharray:none;opacity:.9}.rt.big circle{stroke:var(--red);stroke-width:7;r:30}.rt.big text{fill:var(--red);font-size:30px}
+
+/* ===== SECCIÓN ARCHIVO DE AFICHES ===== */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:22px 18px}
+.gal button{border:0;padding:0;background:none;text-align:left}
+.gal img{width:100%;height:auto;display:block;box-shadow:0 8px 18px rgb(0 0 0/.22);transition:transform .2s}
+.gal button:hover img{transform:translateY(-4px)}
+.gal span{display:block;font-size:13px;color:var(--mut);margin-top:6px}.gal b{color:var(--ink);font-weight:600}
+
+/* ===== SECCIÓN EL PROYECTO ===== */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.ejes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.ejes b{display:block;color:var(--red);font:700 24px/1.1 Archivo;font-stretch:80%;margin-bottom:4px}
+.ejes li{font-size:15px;border-top:3px solid var(--red);padding-top:10px}
+
+/* ===== PIE DE PÁGINA ===== */
+.end{background:var(--red);color:#fff}.end .in{display:flex;gap:30px;align-items:center;flex-wrap:wrap;padding-block:40px}
+.end .logo{filter:brightness(0) invert(1)}.end a{color:#fff}
+.attr{font-size:12px}.end .attr{color:rgb(255 255 255/.75);margin:0 0 0 auto;padding:0;max-width:none}
+
+/* ===== NOTAS DE REVISIÓN (solo visibles con #revision en la dirección) ===== */
 .foot{max-width:1320px;margin:0 auto;padding:30px 20px 60px;border-top:1px solid var(--st2);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;font-size:14px}
 .foot h2{font-size:28px;margin-bottom:8px}
 .foot ul{margin:0;padding-left:18px}
 .foot li{margin:4px 0}
-	.attr{font-size:12px}
+.flag,.rev{display:none}body.revision .flag{display:block}body.revision .rev{display:grid}
+
+/* ===== VISOR DE AFICHES EN GRANDE ===== */
 #lb{position:fixed;inset:0;background:rgb(10 10 10/.86);display:none;place-items:center;z-index:9;padding:20px}
 #lb.open{display:grid}
 #lb img{max-height:88vh;max-width:100%;width:auto;box-shadow:0 10px 40px #000}
 #lb p{color:#eee;text-align:center;margin:10px 0 0;font-size:14px}
 #lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px}
+.lbn{position:absolute;top:50%;width:52px!important;height:52px!important;transform:translateY(-50%)}#lbp{left:16px;right:auto!important}#lbn{right:16px}
+
+/* ===== PANTALLAS PEQUEÑAS (versión móvil, pendiente) ===== */
 @media(max-width:900px){
  main{grid-template-columns:minmax(0,1fr);gap:0}
  .mapcol{z-index:3;background:var(--bg);padding-top:6px;margin:0 -20px;padding-inline:20px;box-shadow:0 8px 12px -10px rgb(0 0 0/.3)}
@@ -110,48 +229,37 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
  .stage{margin-left:52px}
  .top{padding-top:18px}
 }
-.nav{display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:15px;font-weight:500}
-.nav a{color:var(--ink);text-decoration:none;padding:10px 0}.nav a:hover{color:var(--red)}
-.nav .cta{border:2px solid var(--red);color:var(--red);padding:8px 16px;border-radius:24px}
-.top{max-width:1400px;align-items:center}.hero,.wall{max-width:1400px}
-.sec{max-width:1400px;margin:10px auto 0;padding:24px 20px 0;font-size:clamp(36px,4vw,56px);text-transform:uppercase;font-stretch:75%;border-top:1px solid var(--st2)}
-.sec small{display:block;font:400 15px Inter;color:var(--mut);text-transform:none;margin-top:6px}
-.band{border-top:1px solid var(--st2)}.band .in,.end .in{max-width:1400px;margin:0 auto;padding:56px 20px}
-.sec2{font-size:clamp(36px,4vw,56px);text-transform:uppercase;font-stretch:75%}
-.lead{font-size:18px;max-width:62ch;margin:12px 0 28px}
-.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}
-#rmap{width:100%;height:auto;display:block}
-.rbtn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.rbtn button{border:2px solid var(--red);background:none;color:var(--red);border-radius:24px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px}
-.rbtn button[aria-selected=true]{background:var(--red);color:#fff}
-.rdet h3{font-size:40px;text-transform:uppercase;font-stretch:78%}
-.rdet p{margin:8px 0 14px;color:var(--mut);font-size:15px}
-.rdet ol{margin:0;padding-left:28px;color:var(--red);font-size:16px;line-height:1.7}
-.rt.big path{stroke:var(--red);stroke-width:10;stroke-dasharray:none;opacity:.9}.rt.big circle{stroke:var(--red);stroke-width:7;r:30}.rt.big text{fill:var(--red);font-size:30px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:22px 18px}
-.gal button{border:0;padding:0;background:none;text-align:left}
-.gal img{width:100%;height:auto;display:block;box-shadow:0 8px 18px rgb(0 0 0/.22);transition:transform .2s}
-.gal button:hover img{transform:translateY(-4px)}
-.gal span{display:block;font-size:13px;color:var(--mut);margin-top:6px}.gal b{color:var(--ink);font-weight:600}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.ejes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
-.ejes b{display:block;color:var(--red);font:700 24px/1.1 Archivo;font-stretch:80%;margin-bottom:4px}
-.ejes li{font-size:15px;border-top:3px solid var(--red);padding-top:10px}
-.end{background:var(--red);color:#fff}.end .in{display:flex;gap:30px;align-items:center;flex-wrap:wrap;padding-block:40px}
-.end .logo{filter:brightness(0) invert(1)}.end a{color:#fff}.end .attr{color:rgb(255 255 255/.75);margin:0 0 0 auto;padding:0;max-width:none}
-.flag,.rev{display:none}body.revision .flag{display:block}body.revision .rev{display:grid}
-.lbn{position:absolute;top:50%;width:52px!important;height:52px!important;transform:translateY(-50%)}#lbp{left:16px;right:auto!important}#lbn{right:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+
+<!-- =====================================================================
+     ===== EDITAR: ENCABEZADO (logo y menú) =====
+     ===================================================================== -->
 <header class="top">
  <a href="#inicio" aria-label="Inicio"><img class="logo" src="img/logo.png" alt="mira al centro" width="300" height="100"></a>
- <nav class="nav"><a href="#linea">Línea de tiempo</a><a href="#rutas">Rutas</a><a href="#afiches">Afiches</a><a href="#proyecto">El proyecto</a><a class="cta" href="https://miralcentro.com">miralcentro.com</a></nav>
+ <nav class="nav">
+  <a href="#linea">Línea de tiempo</a>
+  <a href="#rutas">Rutas</a>
+  <a href="#afiches">Afiches</a>
+  <a href="#proyecto">El proyecto</a>
+  <a class="cta" href="https://miralcentro.com">miralcentro.com</a>   <!-- botón con borde rojo -->
+ </nav>
 </header>
+
+<!-- =====================================================================
+     ===== EDITAR: PORTADA =====
+     ===================================================================== -->
 <section class="hero" id="inicio">
+
+ <!-- ===== EDITAR: TÍTULO PORTADA (<br> es un salto de línea) ===== -->
  <h1>20 años mirando<br>al Centro</h1>
+
+ <!-- ===== EDITAR: TEXTO DE INTRODUCCIÓN ===== -->
  <p>Cada punto rojo es una Fotomaratón. La línea recorre el Centro de Barranquilla siguiendo las sedes del evento año a año, y cada edición conserva su afiche.</p>
+
+ <!-- ===== EDITAR: CIFRAS DE LA PORTADA (número en <b>, descripción después) ===== -->
  <ul class="stats">
   <li><b>21</b>ediciones en Barranquilla</li>
   <li><b>~98.000</b>personas movilizadas</li>
@@ -159,11 +267,19 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
   <li><b>3</b>municipios del Atlántico</li>
  </ul>
 </section>
+
+<!-- Franja de afiches: se llena sola con los datos de cada año -->
 <div class="wall" id="wall" aria-label="Afiches por año"></div>
+
+<!-- =====================================================================
+     ===== EDITAR: TÍTULO DE LA SECCIÓN LÍNEA DE TIEMPO =====
+     ===================================================================== -->
 <h2 class="sec" id="linea">Línea de tiempo <small>Baja para recorrer 21 ediciones. Toca un punto del mapa para saltar a ese año.</small></h2>
+
+<!-- Mapa y lista de años: se llenan solos con los DATOS del script -->
 <main>
  <div class="mapcol">
-  <svg id="map" viewBox="0 0 2400 1787" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa esquemático del Centro de Barranquilla con las sedes de cada edición">
+  <svg id="map" viewBox="0 0 2400 1787" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa del Centro de Barranquilla con las sedes de cada edición">
    <g id="base"></g>
    <path id="ghost"/><path id="trail"/><path id="hop"/><path id="side"/>
    <g id="route" class="rt"></g>
@@ -175,6 +291,11 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
  </div>
  <div class="list" id="list"><svg id="wig" aria-hidden="true"><path id="wp"/></svg></div>
 </main>
+
+<!-- =====================================================================
+     ===== EDITAR: SECCIÓN RUTAS PATRIMONIALES =====
+     (los datos de cada ruta están en el script: busca "RUTA FLUVIAL", etc.)
+     ===================================================================== -->
 <section class="band" id="rutas">
  <div class="in">
   <h2 class="sec2">Rutas patrimoniales</h2>
@@ -185,6 +306,11 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
   </div>
  </div>
 </section>
+
+<!-- =====================================================================
+     ===== EDITAR: SECCIÓN ARCHIVO DE AFICHES =====
+     (la galería se llena sola con los afiches de cada año)
+     ===================================================================== -->
 <section class="band" id="afiches">
  <div class="in">
   <h2 class="sec2">Archivo de afiches</h2>
@@ -192,11 +318,23 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
   <div class="gal" id="gal"></div>
  </div>
 </section>
+
+<!-- =====================================================================
+     ===== EDITAR: SECCIÓN EL PROYECTO =====
+     ===================================================================== -->
 <section class="band" id="proyecto">
  <div class="in pgrid">
-  <div><h2 class="sec2">El proyecto</h2>
-  <p class="lead">Mira al Centro nace en Barranquilla en 2006 como una propuesta comunicacional, artística y ciudadana para reconectar a la gente con el Centro Histórico. La fotografía participativa se convirtió en una forma de redescubrir el espacio público y de cambiar los imaginarios de deterioro desde la mirada de sus propios habitantes.</p>
-  <p>Su archivo visual y sonoro reposa en el Archivo Histórico del Atlántico y en la galería digital del proyecto.</p></div>
+  <div>
+   <h2 class="sec2">El proyecto</h2>
+
+   <!-- ===== EDITAR: TEXTO PRINCIPAL DEL PROYECTO ===== -->
+   <p class="lead">Mira al Centro nace en Barranquilla en 2006 como una propuesta comunicacional, artística y ciudadana para reconectar a la gente con el Centro Histórico. La fotografía participativa se convirtió en una forma de redescubrir el espacio público y de cambiar los imaginarios de deterioro desde la mirada de sus propios habitantes.</p>
+
+   <!-- ===== EDITAR: TEXTO SECUNDARIO DEL PROYECTO ===== -->
+   <p>Su archivo visual y sonoro reposa en el Archivo Histórico del Atlántico y en la galería digital del proyecto.</p>
+  </div>
+
+  <!-- ===== EDITAR: EJES DE TRABAJO (título en <b>, descripción después) ===== -->
   <ul class="ejes">
    <li><b>Fotomaratón</b>Jornada anual abierta a fotógrafos aficionados y profesionales.</li>
    <li><b>Rutas patrimoniales</b>Circuitos guiados por ejes históricos, arquitectónicos, fluviales y comerciales.</li>
@@ -207,6 +345,11 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
   </ul>
  </div>
 </section>
+
+<!-- =====================================================================
+     ===== EDITAR: NOTAS DE REVISIÓN (NO las ve el público) =====
+     Solo aparecen si agregas #revision al final de la dirección.
+     ===================================================================== -->
 <footer class="foot rev">
  <div><h2>Notas de revisión</h2><ul>
   <li>Visible solo con #revision en la dirección. No se muestra al público.</li>
@@ -218,65 +361,645 @@ main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-templa
   <li>Falta el afiche de Usiacurí 2023 y el dato de participantes por año.</li>
  </ul></div>
 </footer>
-<footer class="end"><div class="in"><img class="logo" src="img/logo.png" alt="mira al centro" width="300" height="100"><p>Fundación Mira al Centro · Barranquilla, Atlántico · 2006–2026<br><a href="https://miralcentro.com">miralcentro.com</a></p><p class="attr">Mapa base © colaboradores de OpenStreetMap (ODbL), vía Overture Maps Foundation.</p></div></footer>
+
+<!-- =====================================================================
+     ===== EDITAR: PIE DE PÁGINA (franja roja final) =====
+     ===================================================================== -->
+<footer class="end">
+ <div class="in">
+  <img class="logo" src="img/logo.png" alt="mira al centro" width="300" height="100">
+  <p>Fundación Mira al Centro · Barranquilla, Atlántico · 2006–2026<br><a href="https://miralcentro.com">miralcentro.com</a></p>
+  <!-- Este crédito del mapa es obligatorio por la licencia de OpenStreetMap: no lo borres -->
+  <p class="attr">Mapa base © colaboradores de OpenStreetMap (ODbL), vía Overture Maps Foundation.</p>
+ </div>
+</footer>
+
+<!-- Visor de afiches en grande (no editar) -->
 <div id="lb" role="dialog" aria-modal="true" aria-label="Afiche"><button id="lbx" aria-label="Cerrar">×</button><button id="lbp" class="lbn" aria-label="Anterior">‹</button><div><img id="lbi" alt=""><p id="lbc"></p></div><button id="lbn" class="lbn" aria-label="Siguiente">›</button></div>
+
 <script>
 {
-const S={
- pcc:['Parque Cultural del Caribe',1246,705],mdc:['Museo del Caribe',1298,670],bmd:['Biblioteca Meira Delmar',981,1417],
- rio:['C.C. El Río (ubicación por confirmar)',230,110],ifl:['Intendencia Fluvial',1539,726],mda:['Museo del Atlántico',1163,1419],
- adu:['Antiguo Edificio de La Aduana',1257,454],leg:['Edificio El Legado',835,687],paz:['Plaza de la Paz',346,527],fab:['Fábrica de Cultura (aprox.)',1135,395]};
-const E={pc:['Puerto Colombia',40,300,-1],us:['Usiacurí',40,1700,1]};
-const R={
- flu:['Ruta Fluvial',[[1135,395],[1505,746],[1466,1041],[1377,1329],[1555,1468]]],
- bic:['Ruta Bienes de Interés Cultural',[[1135,395],[1257,454],[1112,360],[1188,330],[1390,906],[1469,1158],[981,1417],[1318,1079]]],
- est:['Ruta Estilos Arquitectónicos',[[1135,395],[945,676],[1357,926],[1484,1150],[962,1434],[695,1735]]],
- avi:['Ruta de la Aviación',[[1135,395],[1257,454],[1539,726],[1360,934],[1383,1272],[1447,1325],[1166,1564]]],
- mer:['Ruta Nuevos Mercados Públicos',[[1135,395],[1475,940],[1544,1321],[1755,1484],[1839,1349],[1135,395]]]};
-const C={2006:'#d71823',2007:'#d81d2a',2008:'#ffde00',2009:'#42a635',2010:'#ff650f',2011:'#49a4af',2012:'#009ddb',2013:'#ffde00',2014:'#8ac8e8',2015:'#e21b23',2016:'#e6007e',2017:'#b33387',2018:'#4f848e',2019:'#aa7a3b',2020:'#ff7175',2021:'#1c9eda',2022:'#ce6635',2023:'#ffe600',2024:'#8a6a3e',2025:'#e75f61',2026:'#b47742'};
-const ST=[
- {t:'Orígenes en el Parque Cultural del Caribe',y:'2006–2008',p:'El Centro arrastraba imaginarios de deterioro. La fotografía participativa permite mirarlo <b>desde la ciudadanía y no solo desde el estigma</b>.'},
- {t:'Apertura a nuevos escenarios',y:'2009–2012',p:'Biblioteca, centro comercial y museo: la memoria del Centro llega a <b>públicos que no siempre lo frecuentaban</b>. En 2010 nace la Fundación.'},
- {t:'Memoria del río y expansión al Atlántico',y:'2013–2017',p:'Desde la Intendencia Fluvial, el patrimonio se lee <b>a partir del río Magdalena</b> y sale de Barranquilla hacia Puerto Colombia y Usiacurí.'},
- {t:'Edificios emblemáticos y espacio público',y:'2018–2022',p:'Aduana, El Legado, Plaza de la Paz, Fábrica de Cultura: el evento <b>ocupa los hitos arquitectónicos</b> y suma cuatro rutas nuevas.'},
- {t:'Plataforma de ciudad y escucha sonora',y:'2023–2026',p:'Fotografía, talleres, exposiciones y sonido: la ciudadanía se reconoce como <b>fuente de mensajes</b> sobre su Centro.'}];
-const D=[
- {y:2006,s:0,n:'1.ª edición',l:'1er. Concurso Audiovisual de Barranquilla',d:['Parque Cultural del Caribe','FilmMinuto, FotoMaratón y Álbum Familiar','Con apoyo de EDUBAR'],k:'Nace Mira al Centro',sd:'pcc'},
- {y:2007,s:0,n:'2.ª edición',l:'FotoMaratón 2007',d:['Parque Cultural del Caribe','La jornada fotográfica se vuelve el componente principal'],sd:'pcc'},
- {y:2008,s:0,n:'III Fotomaratón',l:'Camina el Centro',d:['Parque Cultural del Caribe','Bases organizativas de la Fundación'],sd:'pcc',f:'El afiche ya firma "Fundación Mira al Centro", aunque se constituye en 2010.'},
- {y:2009,s:1,n:'IV Fotomaratón',l:'¡Abre los ojos!',d:['Biblioteca Pública Meira Delmar','12 de diciembre'],k:'Primera sede fuera del Parque Cultural',sd:'bmd'},
- {y:2010,s:1,n:'V Fotomaratón',l:'5 años dejando huella',d:['Centro Comercial El Río','11 de diciembre','Exposiciones itinerantes y talleres infantiles'],k:'Se constituye la Fundación y se institucionalizan las Rutas Patrimoniales',sd:'rio'},
- {y:2011,s:1,n:'VI Fotomaratón',l:'6 años caminando el Centro',d:['Centro Comercial El Río','10 de diciembre','También: "6 años mirando el Centro"'],sd:'rio'},
- {y:2012,s:1,n:'VII Fotomaratón',l:'Atrévete a mirar al Centro',d:['Museo del Caribe','15 de diciembre'],sd:'mdc'},
- {y:2013,s:2,n:'VIII Fotomaratón',l:'Siempre mirando al Centro',d:['Intendencia Fluvial','14 de diciembre','Bicentenario y Capital Americana de la Cultura'],k:'Llega al borde del río',sd:'ifl'},
- {y:2014,s:2,n:'IX Fotomaratón',l:'El Centro renace / Revive el Centro',d:['Intendencia Fluvial','13 de diciembre'],sd:'ifl'},
- {y:2015,s:2,n:'X Fotomaratón',l:'Todo vuelve al Centro',d:['Intendencia Fluvial','10 años de trayectoria'],sd:'ifl'},
- {y:2016,s:2,n:'XI Fotomaratón',l:'Estamos hechos del Centro',d:['Intendencia Fluvial','3 de diciembre','Puerto Colombia, 3 de sept.: "¡Listo pa\' la foto!"','Usiacurí, 24 de sept.: "¡Lista pa\' la foto!"'],k:'Sale a dos municipios y estrena la Ruta Fluvial',sd:'ifl',ex:['pc','us'],r:['flu'],p:['2016','2015-puerto','2016-usiacuri'],pl:['Barranquilla','Puerto Colombia','Usiacurí'],f:'El archivo del afiche de Puerto Colombia se llama "2015-puerto", pero es de 2016.'},
- {y:2017,s:2,n:'XII Fotomaratón',l:'En el Centro las calles tienen nombre',d:['Museo del Atlántico','En memoria de Angello Alzamora C.'],sd:'mda'},
- {y:2018,s:3,n:'XIII Fotomaratón',l:'Descubre la magia del Centro',d:['Antiguo Edificio de La Aduana','1 de diciembre'],k:'Nuevas rutas: Bienes de Interés Cultural y Estilos Arquitectónicos',sd:'adu',r:['bic','est']},
- {y:2019,s:3,n:'14 Fotomaratón',l:'Rescata los tesoros del Centro',d:['Parque Cultural del Caribe','Trabajo sobre espacio público'],sd:'pcc'},
- {y:2020,s:3,n:'XV Fotomaratón',l:'Quinceañero',d:['Edificio El Legado','12 de diciembre','15 años sin interrupción'],sd:'leg'},
- {y:2021,s:3,n:'XVI Fotomaratón',l:'De historias está lleno el Centro',d:['Plaza de la Paz','11 de diciembre'],k:'Convocatoria masiva en espacio abierto',sd:'paz'},
- {y:2022,s:3,n:'XVII Fotomaratón',l:'Lo que el tiempo se llevó',d:['Fábrica de Cultura','17 de diciembre','II Fotomaratón Usiacurí: "Descubre Usiacurí"'],k:'Nuevas rutas: Aviación y Nuevos Mercados Públicos',sd:'fab',ex:['us'],r:['avi','mer'],p:['2022','2022-usiacuri'],pl:['Barranquilla','Usiacurí']},
- {y:2023,s:4,n:'18 Fotomaratón',l:'18 cañonazos',d:['La Aduana y Usiacurí','16 de diciembre'],k:'Jornadas simultáneas en dos municipios',sd:'adu',ex:['us'],p:['2023',''],pl:['Barranquilla','Usiacurí']},
- {y:2024,s:4,n:'XIX Fotomaratón',l:'Explora el Centro',d:['Fábrica de Cultura','23 de noviembre'],k:'Se suma la escucha sonora',sd:'fab'},
- {y:2025,s:4,n:'20 años',l:'Vente al Centro',d:['Fábrica de Cultura','6 de diciembre','II Fotomaratón Puerto Colombia, 22 de nov.'],k:'Nueva Ruta del Vinilo (mapa pendiente)',sd:'fab',ex:['pc'],p:['2025','2025-puerto'],pl:['Barranquilla','Puerto Colombia']},
- {y:2026,s:4,n:'XX Fotomaratón',l:'La fiesta de la fotografía',d:['Fábrica de Cultura (por confirmar)','5 de diciembre'],sd:'fab',f:'Si 2024 fue la XIX, esta sería la XXI. Revisar numeración.'}];
+/* #####################################################################
+   #####################################################################
+   DATOS DE LA PÁGINA  ·  ESTA ES LA PARTE QUE PUEDES EDITAR
+   #####################################################################
+   ##################################################################### */
+
+
+/* =====================================================================
+   ===== EDITAR: PALABRAS PEQUEÑAS QUE APARECEN EN LA PÁGINA =====
+   ===================================================================== */
+const TEXTOS = {
+  hito:            'Hito: ',
+  porConfirmar:    'Por confirmar: ',
+  sinAfiche:       'Sin afiche',
+  hacia:           'Hacia ',
+  etapa:           'Etapa ',
+  enElMapa:        'En el mapa: ',
+  trazado:         ' (trazado aproximado)',
+  desde:           'Desde ',
+  lugarPorDefecto: 'Barranquilla',
+  rutaSinMapa:     'Mapa de la ruta por construir',
+};
+
+
+/* =====================================================================
+   ===== EDITAR: SEDES (lugares que aparecen como puntos en el mapa) =====
+   clave     : nombre corto que se usa en cada año (campo "sede")
+   nombre    : texto que se muestra
+   x, y      : posición en el mapa (no cambiar si no es necesario)
+   etiqueta  : dónde va el texto de los años junto al punto
+               [mover a la derecha, mover abajo, alineación]
+   porConfirmar : true = el punto se dibuja punteado
+   ===================================================================== */
+const SEDES = {
+  pcc: { nombre: 'Parque Cultural del Caribe',      x: 1246, y: 705,  etiqueta: [-34, 40, 'end'] },
+  mdc: { nombre: 'Museo del Caribe',                x: 1298, y: 670,  etiqueta: [34, -14] },
+  bmd: { nombre: 'Biblioteca Meira Delmar',         x: 981,  y: 1417, etiqueta: [-34, 12, 'end'] },
+  rio: { nombre: 'C.C. El Río (ubicación por confirmar)', x: 230, y: 110, etiqueta: [34, 12], porConfirmar: true },
+  ifl: { nombre: 'Intendencia Fluvial',             x: 1539, y: 726,  etiqueta: [38, 12] },
+  mda: { nombre: 'Museo del Atlántico',             x: 1163, y: 1419, etiqueta: [34, 12] },
+  adu: { nombre: 'Antiguo Edificio de La Aduana',   x: 1257, y: 454,  etiqueta: [34, -6] },
+  leg: { nombre: 'Edificio El Legado',              x: 835,  y: 687,  etiqueta: [-34, 12, 'end'] },
+  paz: { nombre: 'Plaza de la Paz',                 x: 346,  y: 527,  etiqueta: [0, -44, 'middle'] },
+  fab: { nombre: 'Fábrica de Cultura (aprox.)',     x: 1135, y: 395,  etiqueta: [-34, -6, 'end'] },
+};
+
+
+/* =====================================================================
+   ===== EDITAR: MUNICIPIOS FUERA DEL MAPA (flechas en el borde) =====
+   ===================================================================== */
+const MUNICIPIOS = {
+  pc: { nombre: 'Puerto Colombia', x: 40, y: 300 },
+  us: { nombre: 'Usiacurí',        x: 40, y: 1700 },
+};
+
+
+/* =====================================================================
+   ===== EDITAR: NOMBRES DE CALLES, BARRIOS Y CAÑOS SOBRE EL MAPA =====
+   tipo: 'calle' (gris), 'barrio' (mayúsculas grandes), 'agua' (azul cursiva),
+         'punto' (con un puntito gris al lado)
+   giro: inclinación del texto en grados
+   ===================================================================== */
+const ETIQUETAS_MAPA = [
+  { texto: 'Carrera 38',   tipo: 'calle', x: 773,  y: 1373, giro: 17.8 },
+  { texto: 'Carrera 41',   tipo: 'calle', x: 870,  y: 1196, giro: 10.3 },
+  { texto: 'Av. Murillo',  tipo: 'calle', x: 607,  y: 889,  giro: -71.7 },
+  { texto: 'Calle 42',     tipo: 'calle', x: 875,  y: 899,  giro: -78.9 },
+  { texto: 'Calle 38',     tipo: 'calle', x: 1066, y: 1152, giro: -76.7 },
+  { texto: 'Calle 34',     tipo: 'calle', x: 1314, y: 1170, giro: -80.6 },
+  { texto: 'Calle 30',     tipo: 'calle', x: 1583, y: 1077, giro: 81.5 },
+  { texto: 'Carrera 44',   tipo: 'calle', x: 1129, y: 947,  giro: 12.7 },
+  { texto: 'Carrera 46',   tipo: 'calle', x: 804,  y: 605,  giro: 16.8 },
+  { texto: 'Carrera 50',   tipo: 'calle', x: 797,  y: 366,  giro: 20.7 },
+  { texto: 'Vía 40',       tipo: 'calle', x: 1253, y: 376,  giro: 44.6 },
+  { texto: 'Av. del Río',  tipo: 'calle', x: 1932, y: 370,  giro: 60.6 },
+  { texto: 'BARRIO ABAJO',     tipo: 'barrio', x: 560,  y: 250 },
+  { texto: 'EL ROSARIO',       tipo: 'barrio', x: 640,  y: 1080 },
+  { texto: 'CENTRO HISTÓRICO', tipo: 'barrio', x: 1120, y: 1230, centrado: true },
+  { texto: 'BARLOVENTO',       tipo: 'barrio', x: 1950, y: 1020 },
+  { texto: 'ISLA LA LOMA',     tipo: 'barrio', x: 1740, y: 300 },
+  { texto: 'CHIQUINQUIRÁ',     tipo: 'barrio', x: 380,  y: 1600 },
+  { texto: 'Caño de las Compañías', tipo: 'agua', x: 1395, y: 160,  giro: 62 },
+  { texto: 'Caño del Mercado',      tipo: 'agua', x: 1640, y: 1250, giro: 80 },
+  { texto: 'Paseo Bolívar',         tipo: 'punto', x: 1333, y: 1020 },
+  { texto: 'Plaza de San Nicolás',  tipo: 'punto', x: 1383, y: 1272 },
+];
+
+
+/* =====================================================================
+   ===== EDITAR: ETAPAS (títulos que separan los grupos de años) =====
+   ===================================================================== */
+const ETAPAS = {
+
+  // ===== ETAPA 1 =====
+  1: { años: '2006–2008',
+       titulo: 'Orígenes en el Parque Cultural del Caribe',
+       texto: 'El Centro arrastraba imaginarios de deterioro. La fotografía participativa permite mirarlo <b>desde la ciudadanía y no solo desde el estigma</b>.' },
+
+  // ===== ETAPA 2 =====
+  2: { años: '2009–2012',
+       titulo: 'Apertura a nuevos escenarios',
+       texto: 'Biblioteca, centro comercial y museo: la memoria del Centro llega a <b>públicos que no siempre lo frecuentaban</b>. En 2010 nace la Fundación.' },
+
+  // ===== ETAPA 3 =====
+  3: { años: '2013–2017',
+       titulo: 'Memoria del río y expansión al Atlántico',
+       texto: 'Desde la Intendencia Fluvial, el patrimonio se lee <b>a partir del río Magdalena</b> y sale de Barranquilla hacia Puerto Colombia y Usiacurí.' },
+
+  // ===== ETAPA 4 =====
+  4: { años: '2018–2022',
+       titulo: 'Edificios emblemáticos y espacio público',
+       texto: 'Aduana, El Legado, Plaza de la Paz, Fábrica de Cultura: el evento <b>ocupa los hitos arquitectónicos</b> y suma cuatro rutas nuevas.' },
+
+  // ===== ETAPA 5 =====
+  5: { años: '2023–2026',
+       titulo: 'Plataforma de ciudad y escucha sonora',
+       texto: 'Fotografía, talleres, exposiciones y sonido: la ciudadanía se reconoce como <b>fuente de mensajes</b> sobre su Centro.' },
+};
+
+
+/* =====================================================================
+   ===== EDITAR: AÑOS (cada edición de la Fotomaratón) =====
+
+   año        : el año
+   etapa      : número de la etapa (1 a 5, ver ETAPAS arriba)
+   edicion    : texto pequeño gris, ej. 'XI Fotomaratón'
+   lema       : título grande en rojo
+   sede       : clave de la sede (ver SEDES arriba: pcc, ifl, fab...)
+   datos      : lista de líneas en rojo debajo del lema
+   hito       : (opcional) línea en negrita "Hito: ..."
+   color      : color del anillo del punto (sale del afiche)
+   afiches    : lista de afiches: archivo (nombre en img/ sin .webp)
+                y lugar (texto debajo de la miniatura).
+                archivo: '' significa "Sin afiche"
+   municipios : (opcional) flechas a otros municipios: 'pc', 'us'
+   rutas      : (opcional) rutas que se dibujan en el mapa ese año
+   nota       : (opcional) nota "Por confirmar", solo visible con #revision
+   ===================================================================== */
+const AÑOS = [
+
+  // ===== AÑO 2006 =====
+  { año: 2006,
+    etapa: 1,
+    edicion: '1.ª edición',
+    lema: '1er. Concurso Audiovisual de Barranquilla',
+    sede: 'pcc',
+    datos: [
+      'Parque Cultural del Caribe',
+      'FilmMinuto, FotoMaratón y Álbum Familiar',
+      'Con apoyo de EDUBAR',
+    ],
+    hito: 'Nace Mira al Centro',
+    color: '#d71823',
+    afiches: [ { archivo: '2006', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2007 =====
+  { año: 2007,
+    etapa: 1,
+    edicion: '2.ª edición',
+    lema: 'FotoMaratón 2007',
+    sede: 'pcc',
+    datos: [
+      'Parque Cultural del Caribe',
+      'La jornada fotográfica se vuelve el componente principal',
+    ],
+    color: '#d81d2a',
+    afiches: [ { archivo: '2007', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2008 =====
+  { año: 2008,
+    etapa: 1,
+    edicion: 'III Fotomaratón',
+    lema: 'Camina el Centro',
+    sede: 'pcc',
+    datos: [
+      'Parque Cultural del Caribe',
+      'Bases organizativas de la Fundación',
+    ],
+    color: '#ffde00',
+    afiches: [ { archivo: '2008', lugar: 'Barranquilla' } ],
+    nota: 'El afiche ya firma "Fundación Mira al Centro", aunque se constituye en 2010.',
+  },
+
+  // ===== AÑO 2009 =====
+  { año: 2009,
+    etapa: 2,
+    edicion: 'IV Fotomaratón',
+    lema: '¡Abre los ojos!',
+    sede: 'bmd',
+    datos: [
+      'Biblioteca Pública Meira Delmar',
+      '12 de diciembre',
+    ],
+    hito: 'Primera sede fuera del Parque Cultural',
+    color: '#42a635',
+    afiches: [ { archivo: '2009', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2010 =====
+  { año: 2010,
+    etapa: 2,
+    edicion: 'V Fotomaratón',
+    lema: '5 años dejando huella',
+    sede: 'rio',
+    datos: [
+      'Centro Comercial El Río',
+      '11 de diciembre',
+      'Exposiciones itinerantes y talleres infantiles',
+    ],
+    hito: 'Se constituye la Fundación y se institucionalizan las Rutas Patrimoniales',
+    color: '#ff650f',
+    afiches: [ { archivo: '2010', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2011 =====
+  { año: 2011,
+    etapa: 2,
+    edicion: 'VI Fotomaratón',
+    lema: '6 años caminando el Centro',
+    sede: 'rio',
+    datos: [
+      'Centro Comercial El Río',
+      '10 de diciembre',
+      'También: "6 años mirando el Centro"',
+    ],
+    color: '#49a4af',
+    afiches: [ { archivo: '2011', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2012 =====
+  { año: 2012,
+    etapa: 2,
+    edicion: 'VII Fotomaratón',
+    lema: 'Atrévete a mirar al Centro',
+    sede: 'mdc',
+    datos: [
+      'Museo del Caribe',
+      '15 de diciembre',
+    ],
+    color: '#009ddb',
+    afiches: [ { archivo: '2012', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2013 =====
+  { año: 2013,
+    etapa: 3,
+    edicion: 'VIII Fotomaratón',
+    lema: 'Siempre mirando al Centro',
+    sede: 'ifl',
+    datos: [
+      'Intendencia Fluvial',
+      '14 de diciembre',
+      'Bicentenario y Capital Americana de la Cultura',
+    ],
+    hito: 'Llega al borde del río',
+    color: '#ffde00',
+    afiches: [ { archivo: '2013', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2014 =====
+  { año: 2014,
+    etapa: 3,
+    edicion: 'IX Fotomaratón',
+    lema: 'El Centro renace / Revive el Centro',
+    sede: 'ifl',
+    datos: [
+      'Intendencia Fluvial',
+      '13 de diciembre',
+    ],
+    color: '#8ac8e8',
+    afiches: [ { archivo: '2014', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2015 =====
+  { año: 2015,
+    etapa: 3,
+    edicion: 'X Fotomaratón',
+    lema: 'Todo vuelve al Centro',
+    sede: 'ifl',
+    datos: [
+      'Intendencia Fluvial',
+      '10 años de trayectoria',
+    ],
+    color: '#e21b23',
+    afiches: [ { archivo: '2015', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2016 =====
+  { año: 2016,
+    etapa: 3,
+    edicion: 'XI Fotomaratón',
+    lema: 'Estamos hechos del Centro',
+    sede: 'ifl',
+    datos: [
+      'Intendencia Fluvial',
+      '3 de diciembre',
+      'Puerto Colombia, 3 de sept.: "¡Listo pa\' la foto!"',
+      'Usiacurí, 24 de sept.: "¡Lista pa\' la foto!"',
+    ],
+    hito: 'Sale a dos municipios y estrena la Ruta Fluvial',
+    color: '#e6007e',
+    afiches: [
+      { archivo: '2016',          lugar: 'Barranquilla' },
+      { archivo: '2015-puerto',   lugar: 'Puerto Colombia' },
+      { archivo: '2016-usiacuri', lugar: 'Usiacurí' },
+    ],
+    municipios: ['pc', 'us'],
+    rutas: ['fluvial'],
+    nota: 'El archivo del afiche de Puerto Colombia se llama "2015-puerto", pero es de 2016.',
+  },
+
+  // ===== AÑO 2017 =====
+  { año: 2017,
+    etapa: 3,
+    edicion: 'XII Fotomaratón',
+    lema: 'En el Centro las calles tienen nombre',
+    sede: 'mda',
+    datos: [
+      'Museo del Atlántico',
+      'En memoria de Angello Alzamora C.',
+    ],
+    color: '#b33387',
+    afiches: [ { archivo: '2017', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2018 =====
+  { año: 2018,
+    etapa: 4,
+    edicion: 'XIII Fotomaratón',
+    lema: 'Descubre la magia del Centro',
+    sede: 'adu',
+    datos: [
+      'Antiguo Edificio de La Aduana',
+      '1 de diciembre',
+    ],
+    hito: 'Nuevas rutas: Bienes de Interés Cultural y Estilos Arquitectónicos',
+    color: '#4f848e',
+    afiches: [ { archivo: '2018', lugar: 'Barranquilla' } ],
+    rutas: ['bic', 'estilos'],
+  },
+
+  // ===== AÑO 2019 =====
+  { año: 2019,
+    etapa: 4,
+    edicion: '14 Fotomaratón',
+    lema: 'Rescata los tesoros del Centro',
+    sede: 'pcc',
+    datos: [
+      'Parque Cultural del Caribe',
+      'Trabajo sobre espacio público',
+    ],
+    color: '#aa7a3b',
+    afiches: [ { archivo: '2019', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2020 =====
+  { año: 2020,
+    etapa: 4,
+    edicion: 'XV Fotomaratón',
+    lema: 'Quinceañero',
+    sede: 'leg',
+    datos: [
+      'Edificio El Legado',
+      '12 de diciembre',
+      '15 años sin interrupción',
+    ],
+    color: '#ff7175',
+    afiches: [ { archivo: '2020', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2021 =====
+  { año: 2021,
+    etapa: 4,
+    edicion: 'XVI Fotomaratón',
+    lema: 'De historias está lleno el Centro',
+    sede: 'paz',
+    datos: [
+      'Plaza de la Paz',
+      '11 de diciembre',
+    ],
+    hito: 'Convocatoria masiva en espacio abierto',
+    color: '#1c9eda',
+    afiches: [ { archivo: '2021', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2022 =====
+  { año: 2022,
+    etapa: 4,
+    edicion: 'XVII Fotomaratón',
+    lema: 'Lo que el tiempo se llevó',
+    sede: 'fab',
+    datos: [
+      'Fábrica de Cultura',
+      '17 de diciembre',
+      'II Fotomaratón Usiacurí: "Descubre Usiacurí"',
+    ],
+    hito: 'Nuevas rutas: Aviación y Nuevos Mercados Públicos',
+    color: '#ce6635',
+    afiches: [
+      { archivo: '2022',          lugar: 'Barranquilla' },
+      { archivo: '2022-usiacuri', lugar: 'Usiacurí' },
+    ],
+    municipios: ['us'],
+    rutas: ['aviacion', 'mercados'],
+  },
+
+  // ===== AÑO 2023 =====
+  { año: 2023,
+    etapa: 5,
+    edicion: '18 Fotomaratón',
+    lema: '18 cañonazos',
+    sede: 'adu',
+    datos: [
+      'La Aduana y Usiacurí',
+      '16 de diciembre',
+    ],
+    hito: 'Jornadas simultáneas en dos municipios',
+    color: '#ffe600',
+    afiches: [
+      { archivo: '2023', lugar: 'Barranquilla' },
+      { archivo: '',     lugar: 'Usiacurí' },        // sin afiche todavía
+    ],
+    municipios: ['us'],
+  },
+
+  // ===== AÑO 2024 =====
+  { año: 2024,
+    etapa: 5,
+    edicion: 'XIX Fotomaratón',
+    lema: 'Explora el Centro',
+    sede: 'fab',
+    datos: [
+      'Fábrica de Cultura',
+      '23 de noviembre',
+    ],
+    hito: 'Se suma la escucha sonora',
+    color: '#8a6a3e',
+    afiches: [ { archivo: '2024', lugar: 'Barranquilla' } ],
+  },
+
+  // ===== AÑO 2025 =====
+  { año: 2025,
+    etapa: 5,
+    edicion: '20 años',
+    lema: 'Vente al Centro',
+    sede: 'fab',
+    datos: [
+      'Fábrica de Cultura',
+      '6 de diciembre',
+      'II Fotomaratón Puerto Colombia, 22 de nov.',
+    ],
+    hito: 'Nueva Ruta del Vinilo (mapa pendiente)',
+    color: '#e75f61',
+    afiches: [
+      { archivo: '2025',        lugar: 'Barranquilla' },
+      { archivo: '2025-puerto', lugar: 'Puerto Colombia' },
+    ],
+    municipios: ['pc'],
+  },
+
+  // ===== AÑO 2026 =====
+  { año: 2026,
+    etapa: 5,
+    edicion: 'XX Fotomaratón',
+    lema: 'La fiesta de la fotografía',
+    sede: 'fab',
+    datos: [
+      'Fábrica de Cultura (por confirmar)',
+      '5 de diciembre',
+    ],
+    color: '#b47742',
+    afiches: [ { archivo: '2026', lugar: 'Barranquilla' } ],
+    nota: 'Si 2024 fue la XIX, esta sería la XXI. Revisar numeración.',
+  },
+
+];
+
+
+/* =====================================================================
+   ===== EDITAR: RUTAS PATRIMONIALES =====
+   clave    : nombre corto que se usa en "rutas" de cada año
+   nombre   : título de la ruta
+   boton    : texto del botón en la sección Rutas
+   desde    : año en que se incorporó
+   eje      : descripción corta
+   paradas  : lista de paradas en orden (la lista numerada)
+   puntos   : posición de cada parada en el mapa (mismo orden que paradas)
+   ===================================================================== */
+const RUTAS = [
+
+  // ===== RUTA FLUVIAL =====
+  { clave: 'fluvial',
+    nombre: 'Ruta Fluvial',
+    boton: 'Fluvial',
+    desde: 2016,
+    eje: 'Origen hídrico, sistema de caños y antiguas barrancas comerciales.',
+    paradas: [
+      'Fábrica de Cultura (Carrera 50)',
+      'Barranca El Playón',
+      'Antigua Barranca El Morro',
+      'Barranca de San Nicolás',
+      'Barranca Puerta Real',
+    ],
+    puntos: [[1135,395],[1505,746],[1466,1041],[1377,1329],[1555,1468]],
+  },
+
+  // ===== RUTA BIENES DE INTERÉS CULTURAL =====
+  { clave: 'bic',
+    nombre: 'Ruta Bienes de Interés Cultural',
+    boton: 'Bienes de Interés Cultural',
+    desde: 2018,
+    eje: 'Arquitectura monumental e instituciones históricas.',
+    paradas: [
+      'Fábrica de Cultura',
+      'La Aduana',
+      'Estación Montoya',
+      'Estación Tranvía',
+      'Edificio Caja Agraria',
+      'Antiguo Banco Dugand',
+      'Biblioteca Meira Delmar',
+      'Edificio Banco Nacional',
+    ],
+    puntos: [[1135,395],[1257,454],[1112,360],[1188,330],[1390,906],[1469,1158],[981,1417],[1318,1079]],
+  },
+
+  // ===== RUTA ESTILOS ARQUITECTÓNICOS =====
+  { clave: 'estilos',
+    nombre: 'Ruta Estilos Arquitectónicos',
+    boton: 'Estilos arquitectónicos',
+    desde: 2018,
+    eje: 'Art Déco, neoclásico y arquitectura moderna en fachadas emblemáticas.',
+    paradas: [
+      'Fábrica de Cultura',
+      'Torre Manzur',
+      'Edificio Scata',
+      'Banco Dugand',
+      'Edificio del Banco Popular',
+      'Parroquia del Rosario',
+    ],
+    puntos: [[1135,395],[945,676],[1357,926],[1484,1150],[962,1434],[695,1735]],
+  },
+
+  // ===== RUTA DE LA AVIACIÓN =====
+  { clave: 'aviacion',
+    nombre: 'Ruta de la Aviación',
+    boton: 'Aviación',
+    desde: 2022,
+    eje: 'Hitos de la historia aeronáutica, postal y comercial.',
+    paradas: [
+      'Fábrica de Cultura',
+      'La Aduana',
+      'Intendencia Fluvial',
+      'Edificio Avianca',
+      'Plaza de San Nicolás',
+      'Edificio Faillace',
+      'Barrio San Blas',
+    ],
+    puntos: [[1135,395],[1257,454],[1539,726],[1360,934],[1383,1272],[1447,1325],[1166,1564]],
+  },
+
+  // ===== RUTA NUEVOS MERCADOS PÚBLICOS =====
+  { clave: 'mercados',
+    nombre: 'Ruta Nuevos Mercados Públicos',
+    boton: 'Nuevos mercados',
+    desde: 2022,
+    eje: 'Comercio popular, abastecimiento y vida urbana.',
+    paradas: [
+      'Fábrica de Cultura',
+      'Mercado Público (Antigua EPM)',
+      'Mercado El Playón',
+      'Mercado Gran Bazar',
+      'Plaza del Pescado',
+      'Regreso a Fábrica de Cultura',
+    ],
+    puntos: [[1135,395],[1475,940],[1544,1321],[1755,1484],[1839,1349],[1135,395]],
+  },
+
+  // ===== RUTA DEL VINILO =====
+  { clave: 'vinilo',
+    nombre: 'Ruta del Vinilo',
+    boton: 'Vinilo',
+    desde: 2025,
+    eje: 'Memoria sonora: tiendas de discos, coleccionistas, verbenas y lugares de la salsa y el picó en el Centro.',
+    paradas: [],   // cuando tengas las paradas, escríbelas aquí
+    puntos: [],    // y sus posiciones aquí
+    textoSinParadas: 'Recorrido por establecimientos discográficos, verbenas e hitos sonoros del centro histórico.',
+  },
+
+];
+
+
+/* #####################################################################
+   #####################################################################
+   NO EDITAR DESDE AQUÍ HACIA ABAJO  ·  MOTOR DE LA PÁGINA
+   #####################################################################
+   ##################################################################### */
+
+/* Convierte los datos legibles al formato interno */
+const S={},lp={};for(const k in SEDES){const o=SEDES[k];S[k]=[o.nombre,o.x,o.y];lp[k]=o.etiqueta||[34,12]}
+const E={};for(const k in MUNICIPIOS){const o=MUNICIPIOS[k];E[k]=[o.nombre,o.x,o.y]}
+const R={};RUTAS.forEach(o=>{if(o.puntos&&o.puntos.length)R[o.clave]=[o.nombre,o.puntos]});
+const RX={};RUTAS.forEach(o=>RX[o.clave]=o);
+const C={};const D=AÑOS.map(o=>{C[o.año]=o.color||'#e10a1e';const af=(o.afiches&&o.afiches.length)?o.afiches:[{archivo:String(o.año),lugar:TEXTOS.lugarPorDefecto}];
+ return {y:o.año,s:o.etapa-1,n:o.edicion||'',l:o.lema||'',d:o.datos||[],k:o.hito,sd:o.sede,ex:o.municipios,r:(o.rutas||[]).filter(r=>R[r]),p:af.map(a=>a.archivo),pl:af.map(a=>a.lugar),f:o.nota}});
+const ST=[1,2,3,4,5].map(n=>{const o=ETAPAS[n]||{};return {t:o.titulo||'',y:o.años||'',p:o.texto||''}});
 
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
-/* base map */
-const BASE=`<image href="img/mapa-light.webp" width="2400" height="1787" class="ml"/><image href="img/mapa-dark.webp" width="2400" height="1787" class="md"/><text class="mlab" transform="translate(773 1373) rotate(17.8)" text-anchor="middle" dy="-14">Carrera 38</text><text class="mlab" transform="translate(870 1196) rotate(10.3)" text-anchor="middle" dy="-14">Carrera 41</text><text class="mlab" transform="translate(607 889) rotate(-71.7)" text-anchor="middle" dy="-14">Av. Murillo</text><text class="mlab" transform="translate(875 899) rotate(-78.9)" text-anchor="middle" dy="-14">Calle 42</text><text class="mlab" transform="translate(1066 1152) rotate(-76.7)" text-anchor="middle" dy="-14">Calle 38</text><text class="mlab" transform="translate(1314 1170) rotate(-80.6)" text-anchor="middle" dy="-14">Calle 34</text><text class="mlab" transform="translate(1583 1077) rotate(81.5)" text-anchor="middle" dy="-14">Calle 30</text><text class="mlab" transform="translate(1129 947) rotate(12.7)" text-anchor="middle" dy="-14">Carrera 44</text><text class="mlab" transform="translate(804 605) rotate(16.8)" text-anchor="middle" dy="-14">Carrera 46</text><text class="mlab" transform="translate(797 366) rotate(20.7)" text-anchor="middle" dy="-14">Carrera 50</text><text class="mlab" transform="translate(1253 376) rotate(44.6)" text-anchor="middle" dy="-14">Vía 40</text><text class="mlab" transform="translate(1932 370) rotate(60.6)" text-anchor="middle" dy="-14">Av. del Río</text>
-<text class="mlab b" x="560" y="250">BARRIO ABAJO</text><text class="mlab b" x="640" y="1080">EL ROSARIO</text><text class="mlab b" x="1120" y="1230" text-anchor="middle">CENTRO HISTÓRICO</text>
-<text class="mlab b" x="1950" y="1020">BARLOVENTO</text><text class="mlab b" x="1740" y="300">ISLA LA LOMA</text><text class="mlab b" x="380" y="1600">CHIQUINQUIRÁ</text>
-<text class="mlab w" transform="translate(1395 160) rotate(62)">Caño de las Compañías</text><text class="mlab w" transform="translate(1640 1250) rotate(80)">Caño del Mercado</text>
-<circle cx="1333" cy="1020" r="10" class="lm"/><text class="mlab" x="1311" y="1030" text-anchor="end">Paseo Bolívar</text>
-<circle cx="1383" cy="1272" r="10" class="lm"/><text class="mlab" x="1361" y="1282" text-anchor="end">Plaza de San Nicolás</text>`;
-
+/* Mapa base: imagen + nombres */
+const BASE=`<image href="img/mapa-light.webp" width="2400" height="1787" class="ml"/><image href="img/mapa-dark.webp" width="2400" height="1787" class="md"/>`+
+ ETIQUETAS_MAPA.map(t=>{const x=esc(t.texto);
+  if(t.tipo==='calle')return `<text class="mlab" transform="translate(${t.x} ${t.y}) rotate(${t.giro||0})" text-anchor="middle" dy="-14">${x}</text>`;
+  if(t.tipo==='barrio')return `<text class="mlab b" x="${t.x}" y="${t.y}"${t.centrado?' text-anchor="middle"':''}>${x}</text>`;
+  if(t.tipo==='agua')return `<text class="mlab w" transform="translate(${t.x} ${t.y}) rotate(${t.giro||0})">${x}</text>`;
+  return `<circle cx="${t.x}" cy="${t.y}" r="10" class="lm"/><text class="mlab" x="${t.x-22}" y="${t.y+10}" text-anchor="end">${x}</text>`}).join('');
 $('base').innerHTML=BASE;$('rbase').innerHTML=BASE;
-/* timeline path through sedes: clean arcs, one per change of sede */
+
+/* Línea roja entre sedes */
 const P=D.map(e=>S[e.sd]),U=[],ui=[];
 P.forEach((p,i)=>{if(!U.length||U[U.length-1]!==p)U.push(p);ui.push(U.length-1)});
 const segs=[],Q=j=>U[Math.max(0,Math.min(U.length-1,j))];
@@ -291,33 +1014,31 @@ for(let j=1;j<U.length;j++){tmp.setAttribute('d',`M${U[j-1][1]} ${U[j-1][2]}`+se
 tmp.remove();const cum=ui.map(u=>cu[u]);
 const TL=cu[cu.length-1];$('trail').style.strokeDasharray=TL+' '+TL;
 
-/* sede nodes */
+/* Puntos de las sedes y flechas de municipios */
 const by={};D.forEach((e,i)=>(by[e.sd]=by[e.sd]||[]).push(i));
 const yl=a=>{const ys=a.map(i=>D[i].y%100),o=[];let s=ys[0],p=ys[0];
  for(let j=1;j<=ys.length;j++){if(ys[j]===p+1){p=ys[j];continue}o.push(s==p?String(s).padStart(2,'0'):String(s).padStart(2,'0')+'–'+String(p).padStart(2,'0'));s=p=ys[j]}return '('+o.join(', ')+')'};
-const lp={pcc:[-34,40,'end'],mdc:[34,-14],bmd:[-34,12,'end'],rio:[34,12],ifl:[38,12],mda:[34,12],adu:[34,-6],leg:[-34,12,'end'],paz:[0,-44,'middle'],fab:[-34,-6,'end']};
 $('sedes').innerHTML=Object.keys(by).map(k=>{const [n,x,y]=S[k],[ox,oy,an]=lp[k];
- return `<g class="sede" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n)}"><circle class="ring" cx="${x}" cy="${y}" r="46"/><circle class="c${k=='rio'?' q':''}" cx="${x}" cy="${y}" r="20"/><text x="${x+ox}" y="${y+oy}" text-anchor="${an||'start'}">${yl(by[k])}</text></g>`}).join('');
-$('edges').innerHTML=Object.entries(E).map(([k,[n,x,y,dir]])=>
- `<g class="edge" id="e-${k}"><path d="M${x} ${y} l34 -18 l0 36 z"/><text x="${x+48}" y="${y+12}">${dir<0?'Hacia ':'Hacia '}${n}</text></g>`).join('');
+ return `<g class="sede" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n)}"><circle class="ring" cx="${x}" cy="${y}" r="46"/><circle class="c${SEDES[k].porConfirmar?' q':''}" cx="${x}" cy="${y}" r="20"/><text x="${x+ox}" y="${y+oy}" text-anchor="${an||'start'}">${yl(by[k])}</text></g>`}).join('');
+$('edges').innerHTML=Object.entries(E).map(([k,[n,x,y]])=>
+ `<g class="edge" id="e-${k}"><path d="M${x} ${y} l34 -18 l0 36 z"/><text x="${x+48}" y="${y+12}">${esc(TEXTOS.hacia+n)}</text></g>`).join('');
 
-/* list */
-const thumb=(f,cap,y)=>f?`<button data-f="${f}" data-c="${esc(cap+' · '+y)}"><img src="img/${f}-t.webp" width="300" height="450" alt="Afiche ${esc(cap)} ${y}" loading="lazy"><span>${esc(cap)}</span></button>`:`<div class="fig">Sin afiche<br>${esc(cap)}</div>`;
+/* Lista de años */
+const thumb=(f,cap,y)=>f?`<button data-f="${esc(f)}" data-c="${esc(cap+' · '+y)}"><img src="img/${esc(f)}-t.webp" width="300" height="450" alt="Afiche ${esc(cap)} ${y}" loading="lazy"><span>${esc(cap)}</span></button>`:`<div class="fig">${esc(TEXTOS.sinAfiche)}<br>${esc(cap)}</div>`;
 let h='',lastS=-1,side=0;
 D.forEach((e,i)=>{
- if(e.s!==lastS){lastS=e.s;const t=ST[e.s];h+=`<section class="stage"><small>Etapa ${e.s+1} · ${t.y}</small><h2>${esc(t.t)}</h2><p>${t.p}</p></section>`}
- const ps=e.p||[String(e.y)],pl=e.pl||[''];
- h+=`<article class="ed${side++%2?' r':''}" id="y${e.y}" data-i="${i}" style="--pc:${C[e.y]}"><span class="dot"></span>
+ if(e.s!==lastS){lastS=e.s;const t=ST[e.s];h+=`<section class="stage"><small>${esc(TEXTOS.etapa)}${e.s+1} · ${esc(t.y)}</small><h2>${esc(t.t)}</h2><p>${t.p}</p></section>`}
+ h+=`<article class="ed${side++%2?' r':''}" id="y${e.y}" data-i="${i}" style="--pc:${esc(C[e.y])}"><span class="dot"></span>
  <div class="tx"><p class="num">(${String(i+1).padStart(2,'0')}) · ${e.y} · ${esc(e.n)}</p><h3>${esc(e.l)}</h3>
- <ul>${e.d.map(x=>`<li>${esc(x)}</li>`).join('')}${e.k?`<li class="k">${esc(e.k)}</li>`:''}</ul>${e.f?`<p class="flag">Por confirmar: ${esc(e.f)}</p>`:''}</div>
- <div class="pos">${ps.map((f,j)=>thumb(f,pl[j]||'Barranquilla',e.y)).join('')}</div></article>`});
+ <ul>${e.d.map(x=>`<li>${esc(x)}</li>`).join('')}${e.k?`<li class="k"><span>${esc(TEXTOS.hito)}</span>${esc(e.k)}</li>`:''}</ul>${e.f?`<p class="flag">${esc(TEXTOS.porConfirmar)}${esc(e.f)}</p>`:''}</div>
+ <div class="pos">${e.p.map((f,j)=>thumb(f,e.pl[j]||TEXTOS.lugarPorDefecto,e.y)).join('')}</div></article>`});
 $('list').insertAdjacentHTML('beforeend',h);
-$('wall').innerHTML=D.map((e,i)=>`<button data-go="${i}" style="--r:${((i*37)%9-4)*.9}deg" aria-label="Ir a ${e.y}"><img src="img/${e.y}-t.webp" width="300" height="450" alt=""><span>${e.y}</span></button>`).join('');
+$('wall').innerHTML=D.map((e,i)=>`<button data-go="${i}" style="--r:${((i*37)%9-4)*.9}deg" aria-label="Ir a ${e.y}"><img src="img/${esc(e.p[0]||e.y)}-t.webp" width="300" height="450" alt=""><span>${e.y}</span></button>`).join('');
 $('years').innerHTML=D.map((e,i)=>`<button data-go="${i}">${e.y}</button>`).join('');
 
-/* wiggle in list */
-const W=$('wig'),WP=$('wp');
-function wig(){const lb=$('list').getBoundingClientRect(),w=lb.width;seed=11;
+/* Línea ondulada de la lista */
+const WP=$('wp');
+function wig(){const lb=$('list').getBoundingClientRect(),w=lb.width;
  const as=[...document.querySelectorAll('.ed')].map(a=>{const d=a.querySelector('.dot').getBoundingClientRect(),r=a.getBoundingClientRect();return[d.left-lb.left+d.width/2,d.top-lb.top+d.height/2,r.bottom-lb.top]});
  let [x,y]=as[0];let d=`M${x} ${y-150} L${x} ${y}`;
  for(let i=1;i<as.length;i++){const [ax,ay,ab]=as[i-1],[bx,by]=as[i],g=ab-55,s=bx>ax?1:-1;
@@ -328,56 +1049,54 @@ function wig(){const lb=$('list').getBoundingClientRect(),w=lb.width;seed=11;
  WP.setAttribute('d',d)}
 const ro=new ResizeObserver(wig);ro.observe($('list'));
 
-/* active state */
+/* Año activo al hacer scroll */
 let cur=-1,ready=0;setTimeout(()=>ready=1,800);
 function act(i){if(i===cur)return;cur=i;const e=D[i];
- $('trail').style.strokeDashoffset=TL-cum[i];{const u=ui[i],h=$('hop');h.setAttribute('d',u?`M${U[u-1][1]} ${U[u-1][2]}`+segs[u-1]:d0);const l=h.getTotalLength();h.style.transition='none';h.style.strokeDasharray=l+' '+l;h.style.strokeDashoffset=l;h.getBoundingClientRect();h.style.transition='stroke-dashoffset .8s ease';h.style.strokeDashoffset=0}
+ $('trail').style.strokeDashoffset=TL-cum[i];{const u=ui[i],hp=$('hop');hp.setAttribute('d',u?`M${U[u-1][1]} ${U[u-1][2]}`+segs[u-1]:d0);const l=hp.getTotalLength();hp.style.transition='none';hp.style.strokeDasharray=l+' '+l;hp.style.strokeDashoffset=l;hp.getBoundingClientRect();hp.style.transition='stroke-dashoffset .8s ease';hp.style.strokeDashoffset=0}
  document.querySelectorAll('.sede').forEach(g=>{const on=g.dataset.k===e.sd;g.classList.toggle('on',on);g.querySelector('.c').setAttribute('r',on?32:20);if(on){g.style.setProperty('--pc',C[e.y]);g.parentNode.appendChild(g)}});
  Object.keys(E).forEach(k=>$('e-'+k).classList.toggle('on',!!(e.ex&&e.ex.includes(k))));
- const [,sx,sy]=S[e.sd];$('side').setAttribute('d',(e.ex||[]).map(k=>{const[,x,y]=E[k];return`M${sx} ${sy} Q${(sx+x)/2} ${(sy+y)/2+(y<900?160:-160)} ${x+30} ${y}`}).join(''));
- $('route').innerHTML=(e.r||[]).map(rk=>{const[n,pts]=R[rk];return`<path d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`+pts.filter((p,j)=>j==0||p+''!=pts[0]+'').map((p,j)=>`<circle cx="${p[0]}" cy="${p[1]}" r="24"/><text x="${p[0]}" y="${p[1]}">${j+1}</text>`).join('')}).join('');
- $('info').innerHTML=`<b>${e.y}</b><span>${esc(S[e.sd][0])} · ${esc(e.n)}</span>${e.r?`<em>En el mapa: ${e.r.map(k=>esc(R[k][0])).join(' y ')} (trazado aproximado)</em>`:e.k?`<em>${esc(e.k)}</em>`:''}`;
+ const [,sx,sy]=S[e.sd];$('side').setAttribute('d',(e.ex||[]).filter(k=>E[k]).map(k=>{const[,x,y]=E[k];return`M${sx} ${sy} Q${(sx+x)/2} ${(sy+y)/2+(y<900?160:-160)} ${x+30} ${y}`}).join(''));
+ $('route').innerHTML=e.r.map(rk=>{const[n,pts]=R[rk];return`<path d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`+pts.filter((p,j)=>j==0||p+''!=pts[0]+'').map((p,j)=>`<circle cx="${p[0]}" cy="${p[1]}" r="24"/><text x="${p[0]}" y="${p[1]}">${j+1}</text>`).join('')}).join('');
+ $('info').innerHTML=`<b>${e.y}</b><span>${esc(S[e.sd][0])} · ${esc(e.n)}</span>${e.r.length?`<em>${esc(TEXTOS.enElMapa)}${e.r.map(k=>esc(R[k][0])).join(' y ')}${esc(TEXTOS.trazado)}</em>`:e.k?`<em>${esc(e.k)}</em>`:''}`;
  document.querySelectorAll('.ed').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
  document.querySelectorAll('#years button').forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i){const st=$('years');st.scrollTo({left:b.offsetLeft-st.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:ready?'smooth':'auto'})}});}
 const eds=[...document.querySelectorAll('.ed')];
 let tk=0;function onScroll(){if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const line=innerHeight*(innerWidth<900?.62:.45);let best=0;
  eds.forEach((a,j)=>{if(a.getBoundingClientRect().top<line)best=j});act(best)})}
-addEventListener('scroll',onScroll,{passive:true});{const t=location.hash.slice(1);const el=t&&document.getElementById(t);if(el&&el.classList.contains('ed'))setTimeout(()=>{go(+el.dataset.i);},50)}addEventListener('resize',onScroll);act(0);
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+{const t=location.hash.slice(1);const el=t&&document.getElementById(t);if(el&&el.classList.contains('ed'))setTimeout(()=>{go(+el.dataset.i)},50)}
+act(0);
 
-/* routes section */
-const RI=[['flu',2016,'Origen hídrico, sistema de caños y antiguas barrancas comerciales.',['Fábrica de Cultura (Carrera 50)','Barranca El Playón','Antigua Barranca El Morro','Barranca de San Nicolás','Barranca Puerta Real']],
- ['bic',2018,'Arquitectura monumental e instituciones históricas.',['Fábrica de Cultura','La Aduana','Estación Montoya','Estación Tranvía','Edificio Caja Agraria','Antiguo Banco Dugand','Biblioteca Meira Delmar','Edificio Banco Nacional']],
- ['est',2018,'Art Déco, neoclásico y arquitectura moderna en fachadas emblemáticas.',['Fábrica de Cultura','Torre Manzur','Edificio Scata','Banco Dugand','Edificio del Banco Popular','Parroquia del Rosario']],
- ['avi',2022,'Hitos de la historia aeronáutica, postal y comercial.',['Fábrica de Cultura','La Aduana','Intendencia Fluvial','Edificio Avianca','Plaza de San Nicolás','Edificio Faillace','Barrio San Blas']],
- ['mer',2022,'Comercio popular, abastecimiento y vida urbana.',['Fábrica de Cultura','Mercado Público (Antigua EPM)','Mercado El Playón','Mercado Gran Bazar','Plaza del Pescado','Regreso a Fábrica de Cultura']],
- ['vin',2025,'Memoria sonora: tiendas de discos, coleccionistas, verbenas y lugares de la salsa y el picó en el Centro.',[]]];
-const RN={vin:'Ruta del Vinilo'};
-const RS={flu:'Fluvial',bic:'Bienes de Interés Cultural',est:'Estilos arquitectónicos',avi:'Aviación',mer:'Nuevos mercados',vin:'Vinilo'};
-$('rbtn').innerHTML=RI.map(([k],j)=>`<button role="tab" data-r="${j}">${RS[k]}</button>`).join('');
-function selR(j){const [k,y,ej,st]=RI[j],pts=R[k]?R[k][1]:[];
+/* Sección de rutas */
+$('rbtn').innerHTML=RUTAS.map((o,j)=>`<button role="tab" data-r="${j}">${esc(o.boton||o.nombre)}</button>`).join('');
+function selR(j){const o=RUTAS[j],pts=o.puntos||[],st=o.paradas||[];
  document.querySelectorAll('#rbtn button').forEach((b,i)=>b.setAttribute('aria-selected',i===j));
- $('rsel').innerHTML=pts.length?`<path d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`+pts.filter((p,i)=>i==0||p+''!=pts[0]+'').map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="30"/><text x="${p[0]}" y="${p[1]}">${i+1}</text>`).join(''):`<text x="1200" y="893" style="font-size:44px">Mapa de la Ruta del Vinilo por construir</text>`;
- $('rdet').innerHTML=`<h3>${esc((R[k]||[RN[k]])[0])}</h3><p>Desde ${y} · ${esc(ej)}</p>${st.length?`<ol>${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p>Recorrido por establecimientos discográficos, verbenas e hitos sonoros del centro histórico.</p>'}`}
+ $('rsel').innerHTML=pts.length?`<path d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`+pts.filter((p,i)=>i==0||p+''!=pts[0]+'').map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="30"/><text x="${p[0]}" y="${p[1]}">${i+1}</text>`).join(''):`<text x="1200" y="893" style="font-size:44px">${esc(TEXTOS.rutaSinMapa)}</text>`;
+ $('rdet').innerHTML=`<h3>${esc(o.nombre)}</h3><p>${esc(TEXTOS.desde)}${esc(o.desde)} · ${esc(o.eje||'')}</p>${st.length?`<ol>${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<p>${esc(o.textoSinParadas||'')}</p>`}`}
 selR(0);
-/* poster archive */
-const AP=[];D.forEach(e=>(e.p||[String(e.y)]).forEach((f,j)=>{if(f)AP.push([f,((e.pl||[])[j]||'Barranquilla')+' '+e.y,e.l])}));
-$('gal').innerHTML=AP.map(([f,c,l],j)=>`<button data-a="${j}"><img src="img/${f}-t.webp" width="300" height="450" alt="Afiche ${esc(c)}" loading="lazy"><span><b>${esc(c)}</b><br>${esc(l)}</span></button>`).join('');
-let lbi=0;function openLB(j){lbi=(j+AP.length)%AP.length;const [f,c,l]=AP[lbi];$('lbi').src='img/'+f+'.webp';$('lbi').alt='Afiche '+c;$('lbc').textContent=c+' · '+l;$('lb').classList.add('open');$('lbx').focus()}
+
+/* Archivo de afiches y visor */
+const AP=[];D.forEach(e=>e.p.forEach((f,j)=>{if(f)AP.push([f,(e.pl[j]||TEXTOS.lugarPorDefecto)+' '+e.y,e.l])}));
+$('gal').innerHTML=AP.map(([f,c,l],j)=>`<button data-a="${j}"><img src="img/${esc(f)}-t.webp" width="300" height="450" alt="Afiche ${esc(c)}" loading="lazy"><span><b>${esc(c)}</b><br>${esc(l)}</span></button>`).join('');
+let lbi=0;function openLB(j){if(j<0)return;lbi=(j+AP.length)%AP.length;const [f,c,l]=AP[lbi];$('lbi').src='img/'+f+'.webp';$('lbi').alt='Afiche '+c;$('lbc').textContent=c+' · '+l;$('lb').classList.add('open');$('lbx').focus()}
+
+/* Notas de revisión con #revision */
 if(location.hash==='#revision')document.body.classList.add('revision');
 addEventListener('hashchange',()=>document.body.classList.toggle('revision',location.hash==='#revision'));
 
-/* navigation */
+/* Navegación y clics */
 function go(i){const el=eds[i],off=innerWidth<900?$('map').parentNode.offsetHeight+10:innerHeight*.3;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches||!ready?'auto':'smooth'})}
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g)go(+g.dataset.go);
  const s=ev.target.closest('.sede');if(s){const list=by[s.dataset.k];const n=list.find(j=>j>cur);go(n!==undefined?n:list[0])}
- const p=ev.target.closest('.pos button');if(p){const j=AP.findIndex(a=>a[0]===p.dataset.f);openLB(j)}
+ const p=ev.target.closest('.pos button');if(p)openLB(AP.findIndex(a=>a[0]===p.dataset.f));
  const a=ev.target.closest('[data-a]');if(a)openLB(+a.dataset.a);
  const r=ev.target.closest('[data-r]');if(r)selR(+r.dataset.r);
- if(ev.target.id==='lbp')openLB(lbi-1);if(ev.target.id==='lbn')openLB(lbi+1);});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')$('lb').classList.remove('open');if($('lb').classList.contains('open')){if(ev.key==='ArrowLeft')openLB(lbi-1);if(ev.key==='ArrowRight')openLB(lbi+1)}
+ if(ev.target.id==='lbp')openLB(lbi-1+AP.length);if(ev.target.id==='lbn')openLB(lbi+1);});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')$('lb').classList.remove('open');if($('lb').classList.contains('open')){if(ev.key==='ArrowLeft')openLB(lbi-1+AP.length);if(ev.key==='ArrowRight')openLB(lbi+1)}
  const s=ev.target.closest&&ev.target.closest('.sede');if(s&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();s.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('lb').addEventListener('click',ev=>{if(ev.target.id==='lb'||ev.target.id==='lbx')$('lb').classList.remove('open')});
 }
 </script>
 </body>
 </html>
+
