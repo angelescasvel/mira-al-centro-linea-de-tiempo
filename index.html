@@ -530,7 +530,8 @@ const AÑOS = [
       'FilmMinuto, FotoMaratón y Álbum Familiar',
       'Con apoyo de EDUBAR',
     ],
-    hito: 'Nace Mira al Centro',
+    hito: 'Nace Mira al Centro', 
+   descripcion: 'El proyecto inicia su trayectoria institucional respaldado por la Empresa de Desarrollo Urbano de Barranquilla (EDUBAR) y el Parque Cultural del Caribe bajo la denominación original de "1er. Concurso Audiovisual de Barranquilla". ',
     color: '#d71823',
     afiches: [ { archivo: '2006', lugar: 'Barranquilla' } ],
   },
@@ -984,7 +985,7 @@ const E={};for(const k in MUNICIPIOS){const o=MUNICIPIOS[k];E[k]=[o.nombre,o.x,o
 const R={};RUTAS.forEach(o=>{if(o.puntos&&o.puntos.length)R[o.clave]=[o.nombre,o.puntos]});
 const RX={};RUTAS.forEach(o=>RX[o.clave]=o);
 const C={};const D=AÑOS.map(o=>{C[o.año]=o.color||'#e10a1e';const af=(o.afiches&&o.afiches.length)?o.afiches:[{archivo:String(o.año),lugar:TEXTOS.lugarPorDefecto}];
- return {y:o.año,s:o.etapa-1,n:o.edicion||'',l:o.lema||'',d:o.datos||[],k:o.hito,sd:o.sede,ex:o.municipios,r:(o.rutas||[]).filter(r=>R[r]),p:af.map(a=>a.archivo),pl:af.map(a=>a.lugar),f:o.nota}});
+ return {y:o.año,s:o.etapa-1,n:o.edicion||'',l:o.lema||'',d:o.datos||[],k:o.hito,sd:o.sede,ex:o.municipios,r:(o.rutas||[]).filter(r=>R[r]),p:af.map(a=>a.archivo),pl:af.map(a=>a.lugar),f:o.nota,ds:o.descripcion}});
 const ST=[1,2,3,4,5].map(n=>{const o=ETAPAS[n]||{};return {t:o.titulo||'',y:o.años||'',p:o.texto||''}});
 
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
@@ -1030,7 +1031,7 @@ D.forEach((e,i)=>{
  if(e.s!==lastS){lastS=e.s;const t=ST[e.s];h+=`<section class="stage"><small>${esc(TEXTOS.etapa)}${e.s+1} · ${esc(t.y)}</small><h2>${esc(t.t)}</h2><p>${t.p}</p></section>`}
  h+=`<article class="ed${side++%2?' r':''}" id="y${e.y}" data-i="${i}" style="--pc:${esc(C[e.y])}"><span class="dot"></span>
  <div class="tx"><p class="num">(${String(i+1).padStart(2,'0')}) · ${e.y} · ${esc(e.n)}</p><h3>${esc(e.l)}</h3>
- <ul>${e.d.map(x=>`<li>${esc(x)}</li>`).join('')}${e.k?`<li class="k"><span>${esc(TEXTOS.hito)}</span>${esc(e.k)}</li>`:''}</ul>${e.f?`<p class="flag">${esc(TEXTOS.porConfirmar)}${esc(e.f)}</p>`:''}</div>
+ <ul>${e.d.map(x=>`<li>${esc(x)}</li>`).join('')}${e.k?`<li class="k"><span>${esc(TEXTOS.hito)}</span>${esc(e.k)}</li>`:''}</ul>${e.ds?`<p style="color:#111;margin-top:8px;line-height:1.5">${esc(e.ds)}</p>`:''}${e.f?`<p class="flag">${esc(TEXTOS.porConfirmar)}${esc(e.f)}</p>`:''}</div>
  <div class="pos">${e.p.map((f,j)=>thumb(f,e.pl[j]||TEXTOS.lugarPorDefecto,e.y)).join('')}</div></article>`});
 $('list').insertAdjacentHTML('beforeend',h);
 $('wall').innerHTML=D.map((e,i)=>`<button data-go="${i}" style="--r:${((i*37)%9-4)*.9}deg" aria-label="Ir a ${e.y}"><img src="img/${esc(e.p[0]||e.y)}-t.webp" width="300" height="450" alt=""><span>${e.y}</span></button>`).join('');
